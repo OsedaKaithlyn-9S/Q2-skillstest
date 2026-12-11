@@ -1,457 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us | OB Montessori Center</title>
-
-    <style>
-        /* GENERAL */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: white;
-        }
-
-        /* NAVIGATION BAR */
-        .navbar {
-            background-color: #20252b;
-            min-height: 65px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 25px;
-            position: relative;
-        }
-
-        .nav-left {
-            display: flex;
-            align-items: center;
-            gap: 30px;
-        }
-
-        .logo {
-            background: white;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 22px;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .nav-links a {
-            color: #bfc3c7;
-            text-decoration: none;
-            font-size: 14px;
-        }
-
-        .nav-links a:hover {
-            color: white;
-        }
-
-        .get-started {
-            background: #0875f5;
-            color: white;
-            border: none;
-            padding: 11px 17px;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        .get-started:hover {
-            background: #005bc4;
-        }
-
-        .menu-btn {
-            display: none;
-            color: white;
-            background: none;
-            border: none;
-            font-size: 28px;
-            cursor: pointer;
-        }
-
-        /* PAGE TITLE */
-        .header {
-            background:
-                linear-gradient(rgba(255,255,255,0.35),
-                rgba(255,255,255,0.35)),
-                url("school-building.jpg");
-
-            background-size: cover;
-            background-position: center;
-            text-align: center;
-            padding: 25px 15px;
-        }
-
-        .header h1 {
-            color: #222;
-            font-size: 30px;
-            margin-bottom: 8px;
-        }
-
-        .header p {
-            color: #555;
-            font-size: 14px;
-        }
-
-        /* MAIN CONTENT */
-        .main-container {
-            background:
-                linear-gradient(rgba(255,255,255,0.35),
-                rgba(255,255,255,0.35)),
-                url("school-building.jpg");
-
-            background-size: cover;
-            background-position: center;
-
-            min-height: 360px;
-            padding: 30px 25px;
-
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            gap: 35px;
-        }
-
-        /* CONTACT FORM */
-        .contact-form {
-            width: 65%;
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-        }
-
-        .contact-form h2 {
-            color: #0875d1;
-            font-size: 21px;
-            margin-bottom: 15px;
-        }
-
-        .name-fields {
-            display: flex;
-            gap: 8px;
-        }
-
-        .contact-form input,
-        .contact-form select,
-        .contact-form textarea {
-            width: 100%;
-            padding: 11px;
-            margin-bottom: 9px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-family: Arial, sans-serif;
-            font-size: 13px;
-        }
-
-        .name-fields input {
-            width: 50%;
-        }
-
-        .contact-form textarea {
-            height: 95px;
-            resize: vertical;
-        }
-
-        .send-btn {
-            width: 100%;
-            padding: 12px;
-            background: #0875f5;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        .send-btn:hover {
-            background: #005bc4;
-        }
-
-        /* CONTACT INFORMATION */
-        .contact-info {
-            width: 30%;
-            background: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-        }
-
-        .contact-info h2 {
-            background: #0875f5;
-            color: white;
-            padding: 12px;
-            font-size: 20px;
-        }
-
-        .info-content {
-            padding: 15px;
-        }
-
-        .info-content h4 {
-            font-size: 14px;
-            margin-bottom: 7px;
-            color: #222;
-        }
-
-        .info-content p {
-            font-size: 13px;
-            color: #777;
-            line-height: 1.5;
-            margin-bottom: 13px;
-        }
-
-        /* FOOTER */
-        footer {
-            background: #20252b;
-            color: white;
-            text-align: center;
-            padding: 18px;
-            font-size: 13px;
-        }
-
-        /* MOBILE DESIGN */
-        @media screen and (max-width: 768px) {
-
-            .navbar {
-                padding: 12px 15px;
-            }
-
-            .nav-left {
-                width: 100%;
-                justify-content: space-between;
-            }
-
-            .menu-btn {
-                display: block;
-            }
-
-            .navbar > .get-started {
-                display: none;
-            }
-
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 62px;
-                left: 0;
-                width: 100%;
-                background: #20252b;
-                flex-direction: column;
-                align-items: flex-start;
-                padding: 15px;
-                gap: 20px;
-                z-index: 100;
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .nav-links .get-started {
-                display: block;
-            }
-
-            .header {
-                padding: 25px 10px;
-            }
-
-            .header h1 {
-                font-size: 24px;
-            }
-
-            .header p {
-                font-size: 12px;
-            }
-
-            .main-container {
-                flex-direction: column;
-                padding: 15px;
-                gap: 20px;
-            }
-
-            .contact-form,
-            .contact-info {
-                width: 100%;
-            }
-
-            .contact-form {
-                padding: 15px;
-            }
-
-            .contact-form h2 {
-                font-size: 19px;
-            }
-
-            .name-fields {
-                flex-direction: column;
-                gap: 0;
-            }
-
-            .name-fields input {
-                width: 100%;
-            }
-
-            .contact-form textarea {
-                height: 100px;
-            }
-
-            footer {
-                font-size: 12px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OBMC Enroll Now</title>
+  
+  <!-- Bootstrap 5.3.3 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <!-- NAVIGATION BAR -->
-    <nav class="navbar">
+  <!-- Responsive Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <!-- Placeholder OBMC Circular Logo -->
+        <img src="https://via.placeholder.com/35/ffffff/003366?text=OB" alt="OBMC Logo" class="rounded-circle me-2" width="35" height="35">
+      </a>
+      
+      <!-- Hamburger button for Mobile View -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-        <div class="nav-left">
+      <!-- Collapsible Navbar Content -->
+      <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
+        <form class="d-flex mt-2 mt-lg-0" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
 
-            <div class="logo">🌈</div>
+  <!-- Main Content Area -->
+  <main class="container my-5">
+    
+    <!-- Page Header -->
+    <div class="text-center text-white mb-4">
+      <div class="d-inline-flex align-items-center justify-content-center flex-wrap gap-3 mb-2">
+        <img src="https://via.placeholder.com/55/ffffff/003366?text=OB" alt="OBMC Logo" class="rounded-circle shadow-sm" width="55" height="55">
+        <h1 class="fw-bold mb-0">OBMC Student Enrollment Form</h1>
+      </div>
+      <p class="lead fs-6">Fill out the form below to enroll for the upcoming school year</p>
+    </div>
 
-            <div class="nav-links" id="navLinks">
-                <a href="#">Enroll</a>
-                <div class="topnav">
-                    <div class="topnav">
-  <input type="text" placeholder="Search..">
-</div>
-  
+    <!-- Form Card Container -->
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-10">
+        <div class="form-card bg-light p-4 p-md-5 rounded shadow">
+          <form>
+            
+            <!-- Section 1: Student Information -->
+            <h2 class="h5 text-primary fw-bold mb-3">Student Information</h2>
+            
+            <div class="row g-3 mb-3">
+              <!-- Stacks on mobile (col-12), side-by-side on desktop (col-md-6) -->
+              <div class="col-12 col-md-6">
+                <label for="firstName" class="form-label">First Name</label>
+                <input type="text" class="form-control" id="firstName" placeholder="John" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="lastName" class="form-label">Last Name</label>
+                <input type="text" class="form-control" id="lastName" placeholder="Doe" required>
+              </div>
+            </div>
 
-            <button class="menu-btn" onclick="toggleMenu()">
-                ☰
-            </button>
-
-        </div>
-
-        <button class="get-started">
-            Get Started
-        </button>
-
-    </nav>
-
-
-    <!-- HEADER -->
-    <section class="header">
-
-        <h1>OBMC Student enrollment form</h1>
-
-        <p>
-            fill out the form bellow to enroll for the up coming school year
-        </p>
-
-    </section>
-
-
-    <!-- MAIN SECTION -->
-    <main class="main-container">
-
-        <!-- CONTACT FORM -->
-        <div class="contact-form">
-
-            <h2>Student information</h2>
-
-            <form onsubmit="sendMessage(event)">
-
-                <div class="name-fields">
-
-                    <input
-                        type="text"
-                        placeholder="First Name *"
-                        required
-                    >
-
-                    <input
-                        type="text"
-                        placeholder="Last Name *"
-                        required
-
-                 <h1>Contact information</h1>
-
-                <input
-                    type="email"
-                    placeholder="Email Address *"
-                    required
-
-                    <div class="number-fields">
-
-                    <input
-                        type="text"
-                        placeholder="number*"
-                        required
-                    >
-                >
-
-                <select required>
-
-                    <option value="" disabled selected>
-                        mode of learning
-                    </option>
-
-                    <option>face to face</option>
-                    <option>online</option>
-
+            <div class="row g-3 mb-4">
+              <!-- Stacks on mobile (col-12), 3 columns on desktop (col-md-4) -->
+              <div class="col-12 col-md-4">
+                <label for="birthDate" class="form-label">Birth Date</label>
+                <input type="date" class="form-control" id="birthDate" required>
+              </div>
+              <div class="col-12 col-md-4">
+                <label for="gender" class="form-label">Gender</label>
+                <select class="form-select" id="gender" required>
+                  <option value="" selected disabled>Select...</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
                 </select>
+              </div>
+              <div class="col-12 col-md-4">
+                <label for="gradeLevel" class="form-label">Grade Level</label>
+                <select class="form-select" id="gradeLevel" required>
+                  <option value="" selected disabled>Select...</option>
+                  <option value="casa">Casa</option>
+                  <option value="grade1">Grade 1 - 6 (Primary/Intermediate)</option>
+                  <option value="grade7">Grade 7 - 10 (Junior High)</option>
+                  <option value="grade11">Grade 11 - 12 (Senior High)</option>
+                </select>
+              </div>
+            </div>
 
-                <textarea
-                    placeholder="Your message here..."
-                    required
-                ></textarea>
+            <!-- Section 2: Contact Details -->
+            <h2 class="h5 text-primary fw-bold mb-3 mt-4">Contact Details</h2>
+            
+            <div class="mb-3">
+              <label for="emailAddress" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="emailAddress" placeholder="student@example.com" required>
+            </div>
 
-                <button type="submit" class="send-btn">
-                    Send Message
-                </button>
+            <div class="mb-4">
+              <label for="contactNumber" class="form-label">Contact Number</label>
+              <input type="tel" class="form-control" id="contactNumber" placeholder="0912-345-6789" required>
+            </div>
 
-            </form>
+            <!-- Section 3: Other Information -->
+            <h2 class="h5 text-primary fw-bold mb-3 mt-4">Other Information</h2>
+            
+            <div class="mb-3">
+              <label class="form-label d-block">Mode of Learning</label>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="learningMode" id="onlineMode" value="online" required>
+                <label class="form-check-label" for="onlineMode">Online</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="learningMode" id="f2fMode" value="f2f">
+                <label class="form-check-label" for="f2fMode">Face-to-Face</label>
+              </div>
+            </div>
 
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" id="confirmCheck" required>
+              <label class="form-check-label" for="confirmCheck">
+                I confirm that the information provided is true and complete.
+              </label>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center mt-4">
+              <button type="submit" class="btn btn-info text-white px-4 py-2 fw-semibold">Submit Enrollment</button>
+            </div>
+
+          </form>
         </div>
+      </div>
+    </div>
 
-    <!-- FOOTER -->
-    </footer>
+  </main>
 
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-2 mt-auto">
+    <small>&copy; 2026 Student Enrollment Page | Juan Dela Cruz | 9-Section</small>
+  </footer>
 
-    <!-- JAVASCRIPT -->
-    <script>
-
-        // MOBILE MENU
-        function toggleMenu() {
-
-            const menu = document.getElementById("navLinks");
-
-            menu.classList.toggle("active");
-
-        }
-
-
-        // CONTACT FORM
-        function sendMessage(event) {
-
-            event.preventDefault();
-
-            alert("Thank you! Your message has been received.");
-
-            event.target.reset();
-
-        }
-
-    </script>
-
+  <!-- Bootstrap 5.3.3 JS Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
